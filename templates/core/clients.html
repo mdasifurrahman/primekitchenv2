@@ -1,0 +1,50 @@
+{% extends "core/base.html" %}
+{% block title %}Clients - {{ site_settings.site_name|default:"Prime Kitchen" }}{% endblock %}
+{% block content %}
+{% load static %}
+<section class="happy-clients" style="padding-top: 80px;">
+  <div class="container">
+    <h2 class="section-title">Our Happy Clients</h2>
+    <p class="section-subtitle">We take pride in serving thousands of satisfied customers across Dhaka</p>
+
+    <div class="clients-stats">
+      {% for st in stats %}
+      <div class="client-stat">
+        <div class="client-stat-icon"><i class="{{ st.icon_class }}"></i></div>
+        <div class="client-stat-number" {% if st.count_for_animation %}data-count="{{ st.count_for_animation }}"{% endif %}>{{ st.value_text }}</div>
+        <div class="client-stat-label">{{ st.label }}</div>
+      </div>
+      {% empty %}
+      <p>No stats yet. Add them in admin.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-subtitle">Real feedback from satisfied customers</p>
+
+    <div class="testimonials-grid">
+      {% for t in testimonials %}
+      <div class="testimonial-card">
+        <p class="testimonial-text">"{{ t.quote }}"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">{{ t.author_initials|default:"PK" }}</div>
+          <div class="author-info">
+            <h4>{{ t.author_name }}</h4>
+            <p>{{ t.author_title }}</p>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p>No testimonials yet. Add them in admin.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+  <script src="{% static 'js/stats.js' %}"></script>
+{% endblock %}

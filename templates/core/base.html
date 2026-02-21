@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ site_settings.site_name|default:"Prime Kitchen" }}{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <nav id="navbar">
+    <div class="container">
+      <a href="{% url 'home' %}" class="logo">
+        <span class="logo-icon">🍽️</span>
+        <span>{{ site_settings.site_name|default:"Prime Kitchen" }}</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'menu' %}">Menu</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'clients' %}">Clients</a></li>
+        <li><a href="{% url 'feedback' %}">Feedback</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+        <li><a href="{% url 'cart' %}">Cart ({{ cart_total_qty }})</a></li>
+      </ul>
+      <div class="mobile-menu" id="mobileMenu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main style="margin-top: 70px;">
+    {% if messages %}
+      <div class="container" style="padding-top: 20px;">
+        {% for message in messages %}
+          <div class="flash flash-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>{{ site_settings.site_name|default:"Prime Kitchen" }}</h3>
+          <p>Premium food catering & delivery service in Dhaka. Making every occasion delicious since 2010.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+            <li><a href="{% url 'menu' %}">Menu</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'clients' %}">Happy Clients</a></li>
+            <li><a href="{% url 'feedback' %}">Feedback</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i> Dhaka-1205</li>
+            <li><i class="fas fa-phone"></i> {{ site_settings.phone_primary|default:"+880 1711-222333" }}</li>
+            <li><i class="fas fa-envelope"></i> {{ site_settings.email_primary|default:"info@primetech-bd.com" }}</li>
+            <li><i class="fas fa-clock"></i> {{ site_settings.working_hours|default:"Everyday 8AM - 11PM" }}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>{{ site_settings.footer_note|default:"© 2026 Prime Kitchen. All Rights Reserved." }}</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/site.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

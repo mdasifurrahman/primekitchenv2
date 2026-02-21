@@ -1,0 +1,50 @@
+{% extends "core/base.html" %}
+{% block title %}Feedback - {{ site_settings.site_name|default:"Prime Kitchen" }}{% endblock %}
+{% block content %}
+{% load static %}
+<section class="feedback" style="padding-top: 80px;">
+  <div class="container">
+    <h2 class="section-title">Share Your Feedback</h2>
+    <p class="section-subtitle">We value your opinion to improve our services</p>
+
+    <div class="feedback-content">
+      <div class="feedback-image"><i class="fas fa-comment-dots"></i></div>
+      <div class="feedback-form">
+        <h3>Rate Our Service</h3>
+        <form method="post">
+          {% csrf_token %}
+          <div class="form-group">
+            <label>Your Name</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+          </div>
+
+          <div class="form-group">
+            <label>Service Rating (1-5)</label>
+            {{ form.rating }}
+            {{ form.rating.errors }}
+          </div>
+
+          <div class="form-group">
+            <label>Feedback Type</label>
+            {{ form.feedback_type }}
+          </div>
+
+          <div class="form-group">
+            <label>Your Feedback</label>
+            {{ form.message }}
+            {{ form.message.errors }}
+          </div>
+
+          <button type="submit" class="btn-submit">Submit Feedback</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

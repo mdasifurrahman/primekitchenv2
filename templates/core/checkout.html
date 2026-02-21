@@ -1,0 +1,44 @@
+{% extends "core/base.html" %}
+{% block title %}Checkout - {{ site_settings.site_name|default:"Prime Kitchen" }}{% endblock %}
+{% block content %}
+{% load static %}
+<section class="contact" style="padding-top: 80px;">
+  <div class="container">
+    <h2 class="section-title">Checkout</h2>
+    <p class="section-subtitle">Place your order</p>
+
+    <div class="contact-content" style="grid-template-columns: 1fr;">
+      <div class="contact-form" style="max-width: 720px; margin: 0 auto;">
+        <h3>Customer Details</h3>
+        <form method="post">
+          {% csrf_token %}
+          <div class="form-group">
+            <label>Full Name</label>
+            {{ form.full_name }}{{ form.full_name.errors }}
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            {{ form.email }}{{ form.email.errors }}
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            {{ form.phone }}
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            {{ form.address }}
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            {{ form.payment_method }}{{ form.payment_method.errors }}
+          </div>
+          <button type="submit" class="btn-submit">Place Order</button>
+        </form>
+        <p style="margin-top: 10px; color:#666; font-size: 14px;">
+          Note: This demo project stores orders in the database. Mark as paid from admin after receiving payment.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

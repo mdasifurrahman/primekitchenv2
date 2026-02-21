@@ -1,0 +1,13 @@
+:root {
+  --primary: #ff6b35;
+  --secondary: #f39c12;
+}
+#header { background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+#branding h1 a { color: #fff !important; font-weight: 800; }
+.module h2, .module caption, .inline-group h2 { background: var(--primary); }
+a:link, a:visited { color: var(--primary); }
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.button:hover, input[type=submit]:hover, a.button:hover { filter: brightness(0.95); }

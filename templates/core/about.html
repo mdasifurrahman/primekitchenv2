@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+{% block title %}About - {{ site_settings.site_name|default:"Prime Kitchen" }}{% endblock %}
+{% block content %}
+<section class="about" style="padding-top: 80px;">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-image"><i class="fas fa-utensils"></i></div>
+      <div class="about-text">
+        <h2>About {{ site_settings.site_name|default:"Prime Kitchen" }}</h2>
+        <p>With over 15 years of experience in the catering industry, we have been serving the finest quality food to corporate clients, event organizers, and individuals across Dhaka.</p>
+        <p>Our mission is to make every meal memorable through exceptional taste, presentation, and service. We use only the freshest ingredients and maintain the highest standards of hygiene and quality.</p>
+        <p>From intimate gatherings to grand celebrations, our experienced team ensures your event is a culinary success.</p>
+        <div class="stats">
+          <div class="stat-item"><div class="stat-number">15+</div><div class="stat-label">Years Experience</div></div>
+          <div class="stat-item"><div class="stat-number">5000+</div><div class="stat-label">Events Catered</div></div>
+          <div class="stat-item"><div class="stat-number">50+</div><div class="stat-label">Menu Items</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "core/base.html" %}
+{% block title %}Thank you - {{ site_settings.site_name|default:"Prime Kitchen" }}{% endblock %}
+{% block content %}
+<section class="services" style="padding-top: 80px;">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title">Thank you!</h2>
+    <p class="section-subtitle">Your order has been placed successfully.</p>
+
+    <div class="card" style="max-width: 720px; margin: 0 auto; background:white; padding:30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); text-align:left;">
+      <h3 style="margin-bottom: 10px;">Order #{{ order.id }}</h3>
+      <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+      <p><strong>Payment:</strong> {{ order.payment_method|default:"-" }}</p>
+      <hr style="border:none; border-top: 1px solid #eee; margin: 15px 0;">
+      {% for oi in order.items.all %}
+        <div style="display:flex; justify-content: space-between; padding: 8px 0;">
+          <div>{{ oi.item.name }} x {{ oi.quantity }}</div>
+          <div>৳{{ oi.line_total }}</div>
+        </div>
+      {% endfor %}
+      <hr style="border:none; border-top: 1px solid #eee; margin: 15px 0;">
+      <div style="display:flex; justify-content: space-between; font-weight: 800;">
+        <div>Total</div>
+        <div>৳{{ order.total_amount }}</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 25px;">
+      <a class="btn" href="{% url 'menu' %}">Order More</a>
+      <a class="btn btn-secondary" href="{% url 'home' %}">Back Home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

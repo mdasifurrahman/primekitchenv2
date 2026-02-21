@@ -1,0 +1,39 @@
+{% extends "core/base.html" %}
+{% block title %}Menu - {{ site_settings.site_name|default:"Prime Kitchen" }}{% endblock %}
+{% block content %}
+{% load static %}
+<section class="menu" style="padding-top: 80px;">
+  <div class="container">
+    <h2 class="section-title">Our Menu</h2>
+    <p class="section-subtitle">Explore our delicious selection of dishes</p>
+
+    <div class="menu-categories">
+      <button class="category-btn active" data-category="all">All</button>
+      {% for c in categories %}
+        <button class="category-btn" data-category="{{ c.slug }}">{{ c.name }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      {% for item in items %}
+      <div class="menu-item" data-category="{{ item.category.slug }}">
+        <div class="menu-item-img">{{ item.emoji }}</div>
+        <div class="menu-item-info">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+          <div class="menu-item-footer">
+            <span class="price">৳{{ item.price }}</span>
+            <a class="btn-small" href="{% url 'cart_add' item.id %}">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p>No menu items yet. Add them in admin.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+  <script src="{% static 'js/menu_filter.js' %}"></script>
+{% endblock %}

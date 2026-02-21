@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+{% block title %}Services - {{ site_settings.site_name|default:"Prime Kitchen" }}{% endblock %}
+{% block content %}
+<section class="services" style="padding-top: 80px;">
+  <div class="container">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">Professional catering solutions tailored to your needs</p>
+    <div class="services-grid">
+      {% for s in services %}
+      <div class="service-card">
+        <div class="service-icon"><i class="{{ s.icon_class }}"></i></div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.description }}</p>
+      </div>
+      {% empty %}
+      <p>No services yet. Add them in admin.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

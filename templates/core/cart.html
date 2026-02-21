@@ -1,0 +1,51 @@
+{% extends "core/base.html" %}
+{% block title %}Cart - {{ site_settings.site_name|default:"Prime Kitchen" }}{% endblock %}
+{% block content %}
+{% load static %}
+<section class="menu" style="padding-top: 80px;">
+  <div class="container">
+    <h2 class="section-title">Your Cart</h2>
+    <p class="section-subtitle">Review items before checkout</p>
+
+    {% if lines %}
+      <div class="card" style="padding: 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); background:white;">
+        <table style="width:100%; border-collapse: collapse;">
+          <thead>
+            <tr style="text-align:left;">
+              <th style="padding: 12px;">Item</th>
+              <th style="padding: 12px;">Price</th>
+              <th style="padding: 12px;">Qty</th>
+              <th style="padding: 12px;">Total</th>
+              <th style="padding: 12px;"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for line in lines %}
+            <tr style="border-top: 1px solid #eee;">
+              <td style="padding: 12px;">{{ line.item.emoji }} {{ line.item.name }}</td>
+              <td style="padding: 12px;">৳{{ line.item.price }}</td>
+              <td style="padding: 12px;">
+                <form method="post" action="{% url 'cart_update' line.item.id %}" style="display:flex; gap:10px; align-items:center;">
+                  {% csrf_token %}
+                  <input type="number" name="qty" min="1" value="{{ line.qty }}" style="width:90px; padding:10px; border-radius:10px; border:2px solid #e0e0e0;">
+                  <button class="btn-small" type="submit">Update</button>
+                </form>
+              </td>
+              <td style="padding: 12px;">৳{{ line.line_total }}</td>
+              <td style="padding: 12px;"><a class="btn-small" href="{% url 'cart_remove' line.item.id %}">Remove</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div style="display:flex; justify-content: space-between; align-items:center; margin-top: 20px;">
+          <div style="font-size: 20px; font-weight: 800;">Grand Total: ৳{{ total }}</div>
+          <a class="btn" href="{% url 'checkout' %}">Checkout</a>
+        </div>
+      </div>
+    {% else %}
+      <p style="text-align:center;">Your cart is empty. <a href="{% url 'menu' %}">Browse the menu</a>.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
